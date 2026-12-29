@@ -1,498 +1,479 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071629">
-<meta name="description" content="AquaWorld — магазин аквариумных рыб.">
+<meta name="theme-color" content="#061c32">
+<meta name="description" content="AquaWorld — каталог красивых и экзотических аквариумных рыб.">
 <title>AquaWorld — Мир аквариумных рыб</title>
-
 <style>
 *{
  margin:0;
  padding:0;
  box-sizing:border-box;
 }
-
 html{scroll-behavior:smooth}
-
 body{
  font-family:Arial,Helvetica,sans-serif;
- color:#f1f7ff;
+ color:#f4faff;
  background:
- linear-gradient(rgba(4,17,38,.87),rgba(4,17,38,.91)),
- url("assets/background.jpg") center center / cover fixed no-repeat;
+ linear-gradient(rgba(3,20,38,.78),rgba(3,20,38,.91)),
+ url("assets/background.jpg") center/cover fixed;
  min-height:100vh;
  overflow-x:hidden;
 }
-
-.bubbles{
- position:fixed;
- inset:0;
- overflow:hidden;
- pointer-events:none;
- z-index:0;
-}
-
-.bubble{
- position:absolute;
- bottom:-30px;
- border:1px solid #9eeaff70;
- border-radius:50%;
- background:#9eeaff12;
- animation:rise linear infinite;
-}
-
-@keyframes rise{
- from{transform:translateY(0);opacity:0}
- 10%{opacity:.6}
- 90%{opacity:.4}
- to{transform:translateY(-110vh);opacity:0}
-}
-
+a{text-decoration:none}
 header{
- position:relative;
- z-index:2;
- padding:22px 7%;
+ position:sticky;
+ top:0;
+ z-index:10;
  display:flex;
- justify-content:space-between;
  align-items:center;
- flex-wrap:wrap;
- gap:15px;
- background:#06172be8;
- border-bottom:1px solid #ffffff18;
- backdrop-filter:blur(12px);
+ justify-content:space-between;
+ padding:19px 7%;
+ background:rgba(3,20,38,.94);
+ border-bottom:1px solid #38c9e544;
+ backdrop-filter:blur(15px);
 }
-
 .logo{
- font-size:27px;
- font-weight:800;
+ font-size:25px;
+ font-weight:900;
  letter-spacing:1px;
 }
-
-.logo span{color:#39d5e9}
-
+.logo span{color:#39d5ed}
 nav{
  display:flex;
- gap:23px;
+ gap:24px;
 }
-
 nav a{
- text-decoration:none;
- color:#c5d7e8;
+ color:#d0e7f5;
  font-size:14px;
  transition:.2s;
 }
-
-nav a:hover{color:#48d7ed}
-
+nav a:hover{color:#45d9f0}
 .hero{
  position:relative;
- z-index:1;
  text-align:center;
- padding:100px 20px;
- background:linear-gradient(120deg,#07162955,#063d5955);
+ padding:105px 20px 95px;
+ background:linear-gradient(120deg,#062d4b88,#06172d66);
 }
-
 .hero small{
- color:#54d9ed;
- letter-spacing:4px;
+ color:#4cdef1;
+ font-size:12px;
  font-weight:bold;
+ letter-spacing:5px;
 }
-
 .hero h1{
- font-size:clamp(34px,6vw,57px);
- margin:20px 0;
+ font-size:clamp(35px,6vw,65px);
  line-height:1.15;
+ margin:22px 0;
 }
-
 .hero p{
- color:#d0e0ed;
+ color:#c4d8e8;
+ line-height:1.9;
  font-size:16px;
- line-height:1.8;
 }
-
-.hero button{
+.main-button{
+ display:inline-block;
  margin-top:30px;
- padding:15px 35px;
- border:0;
- border-radius:8px;
- background:#16b6d1;
- color:#061b2c;
- font-size:15px;
+ padding:15px 32px;
+ background:linear-gradient(135deg,#28d1e9,#0786bd);
+ color:#032039;
  font-weight:bold;
- cursor:pointer;
- transition:.2s;
+ border-radius:9px;
+ transition:.25s;
 }
-
-.hero button:hover{
- background:#67e6f5;
- transform:translateY(-2px);
+.main-button:hover{
+ transform:translateY(-3px);
+ box-shadow:0 8px 25px #16bddd55;
 }
-
 .section{
- position:relative;
- z-index:1;
- padding:65px 6%;
- background:rgba(5,20,39,.23);
+ padding:70px 6%;
+ background:#04182b9c;
 }
-
 .section-title{
  text-align:center;
+ font-size:34px;
  margin-bottom:12px;
- font-size:32px;
 }
-
 .section-subtitle{
  text-align:center;
- color:#c0d1df;
- margin-bottom:38px;
+ color:#a9c2d5;
  font-size:14px;
+ margin-bottom:42px;
 }
-
 .products{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(235px,1fr));
- gap:24px;
  max-width:1400px;
  margin:auto;
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:22px;
 }
-
 .card{
- background:rgba(10,32,55,.94);
- border:1px solid #31516a;
- border-radius:14px;
+ position:relative;
+ background:#0b2942;
+ border:1px solid #28516c;
+ border-radius:15px;
  overflow:hidden;
  transition:.3s;
- backdrop-filter:blur(8px);
 }
-
 .card:hover{
- transform:translateY(-6px);
- border-color:#29c4df;
- box-shadow:0 12px 35px #0007;
+ transform:translateY(-7px);
+ border-color:#36d6ed;
+ box-shadow:0 15px 35px #0006;
 }
-
+.image-wrap{
+ position:relative;
+ overflow:hidden;
+ background:#102f48;
+}
 .card img{
- width:100%;
- height:225px;
- object-fit:cover;
  display:block;
- background:#102d43;
+ width:100%;
+ height:220px;
+ object-fit:cover;
+ transition:.4s;
 }
-
-.info{padding:19px}
-
+.card:hover img{transform:scale(1.045)}
+.badge{
+ position:absolute;
+ top:12px;
+ left:12px;
+ padding:7px 11px;
+ border-radius:5px;
+ background:#08a6bd;
+ color:white;
+ font-size:10px;
+ font-weight:bold;
+ letter-spacing:.4px;
+}
+.info{padding:17px}
 .info h3{
- font-size:19px;
+ font-size:18px;
  margin-bottom:9px;
 }
-
 .info p{
- color:#b0c4d5;
- font-size:13px;
- line-height:1.6;
+ color:#abc2d5;
+ font-size:12px;
+ line-height:1.65;
  min-height:40px;
 }
-
 .price-row{
  display:flex;
  justify-content:space-between;
  align-items:center;
- gap:8px;
- margin:20px 0 17px;
+ gap:5px;
+ margin:19px 0;
 }
-
 .current-price{
- font-size:19px;
- font-weight:bold;
- color:#54e1ed;
+ color:#52e1ed;
+ font-size:20px;
+ font-weight:900;
  white-space:nowrap;
 }
-
+.old-box{text-align:right}
 .old-price{
  color:#ff7777;
  font-size:13px;
  text-decoration:line-through;
- text-decoration-color:#ff4545;
+ text-decoration-color:#ff3535;
  text-decoration-thickness:2px;
  white-space:nowrap;
 }
-
-.discount-label{
- color:#ff7777;
+.discount{
+ color:#ff8a8a;
  font-size:10px;
- margin-top:4px;
- text-align:right;
+ margin-top:5px;
 }
-
 .order{
  display:block;
- text-align:center;
- padding:13px;
+ width:100%;
+ padding:12px 5px;
  border-radius:7px;
- background:#087f9d;
+ text-align:center;
+ background:linear-gradient(135deg,#087d9e,#0aabc1);
  color:white;
- font-size:14px;
+ font-size:13px;
  font-weight:bold;
- text-decoration:none;
  transition:.2s;
 }
-
 .order:hover{
- background:#13b5d0;
- color:#061629;
+ background:#37d6e9;
+ color:#032039;
 }
-
 .about{
- position:relative;
- z-index:1;
+ padding:65px 8%;
  text-align:center;
- padding:60px 8%;
- background:rgba(5,22,41,.78);
- border-top:1px solid #ffffff12;
- border-bottom:1px solid #ffffff12;
+ background:#061c31ed;
 }
-
 .about h2{
- font-size:29px;
- margin-bottom:18px;
+ font-size:30px;
+ margin-bottom:20px;
 }
-
 .about p{
- color:#c0d1df;
- max-width:650px;
+ max-width:720px;
  margin:auto;
+ color:#b9cddd;
  line-height:1.9;
+ font-size:14px;
 }
-
-footer{
- position:relative;
- z-index:1;
+.features{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:18px;
+ margin-top:32px;
+}
+.feature{
+ padding:17px 22px;
+ background:#10324b;
+ border:1px solid #28516c;
+ border-radius:10px;
+ color:#cce5f3;
+ font-size:13px;
+}
+.contacts{
  text-align:center;
- padding:35px 15px;
- background:rgba(3,14,28,.94);
- color:#b8cada;
+ padding:50px 20px;
+ background:#031321;
+}
+.contacts h2{
+ color:#43d9ec;
+ font-size:27px;
+ margin-bottom:14px;
+}
+.contacts p{
+ color:#a9c2d5;
  line-height:2;
+ font-size:14px;
 }
-
-footer h2{
- color:#48d6e8;
- margin-bottom:10px;
+.contacts a{color:#48ddec}
+footer{
+ text-align:center;
+ padding:18px;
+ background:#020d17;
+ color:#71899b;
+ font-size:11px;
 }
-
-@media(max-width:600px){
- body{
-  background-attachment:scroll;
- }
-
- header{padding:19px 5%}
- .logo{font-size:23px}
- nav{gap:13px}
- nav a{font-size:12px}
- .hero{padding:75px 18px}
- .section{padding:48px 5%}
+@media(max-width:1050px){
+ .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ header{padding:16px 5%}
+ .logo{font-size:21px}
+ nav{gap:12px}
+ nav a{font-size:11px}
+ .hero{padding:75px 15px}
+ .section{padding:48px 4%}
  .products{
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
+  gap:11px;
  }
+ .card{border-radius:11px}
  .card img{height:155px}
- .info{padding:12px}
- .info h3{font-size:15px}
- .info p{font-size:11px;min-height:55px}
+ .info{padding:11px}
+ .info h3{font-size:14px}
+ .info p{font-size:11px;min-height:52px}
  .current-price{font-size:15px}
  .old-price{font-size:11px}
- .price-row{gap:4px}
- .order{font-size:11px;padding:11px 5px}
- .section-title{font-size:26px}
+ .discount{font-size:9px}
+ .price-row{margin:15px 0;gap:3px}
+ .order{font-size:11px;padding:11px 3px}
+ .section-title{font-size:27px}
+ .section-subtitle{font-size:12px}
+ .feature{padding:13px;font-size:11px}
+}
+@media(max-width:350px){
+ nav{gap:8px}
+ nav a{font-size:10px}
 }
 </style>
 </head>
-
 <body>
-
-<div class="bubbles" id="bubbles"></div>
-
 <header>
  <div class="logo">AQUA<span>WORLD</span></div>
  <nav>
   <a href="#catalog">Каталог</a>
-  <a href="#about">О магазине</a>
+  <a href="#about">О нас</a>
   <a href="#contacts">Контакты</a>
  </nav>
 </header>
-
 <section class="hero">
- <small>AQUARIUM COLLECTION</small>
- <h1>Откройте мир<br>подводной красоты</h1>
+ <small>DISCOVER THE UNDERWATER WORLD</small>
+ <h1>Мир удивительных<br>аквариумных рыб</h1>
  <p>
- Экзотические и аквариумные рыбы.<br>
- Узнайте больше о нашем ассортименте.
+ Откройте для себя красоту подводного мира.<br>
+ Яркие, необычные и экзотические виды рыб.
  </p>
- <button onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">
-  Перейти в каталог
- </button>
+ <a href="#catalog" class="main-button">
+  Смотреть каталог →
+ </a>
 </section>
-
 <section class="section" id="catalog">
  <h2 class="section-title">Наш каталог</h2>
  <p class="section-subtitle">
- Выберите интересующий вас вид
+ Выберите свою будущую аквариумную рыбку
  </p>
-
  <div class="products" id="products"></div>
 </section>
-
 <section class="about" id="about">
- <h2>О AquaWorld</h2>
+ <h2>Добро пожаловать в AquaWorld</h2>
  <p>
- AquaWorld — магазин аквариумного мира.
- Здесь вы можете ознакомиться с разными видами рыб,
- узнать цены, наличие и особенности содержания.
+ AquaWorld — пространство для любителей аквариумного мира.
+ Здесь представлены разные виды рыб, их фотографии,
+ стоимость и возможность узнать подробнее о наличии
+ и особенностях содержания.
  </p>
+ <div class="features">
+  <div class="feature">🐠 Разные виды рыб</div>
+  <div class="feature">💧 Информация о содержании</div>
+  <div class="feature">📱 Связь через WhatsApp</div>
+ </div>
 </section>
-
-<footer id="contacts">
+<section class="contacts" id="contacts">
  <h2>AQUAWORLD</h2>
- <p>Консультации и информация о наличии</p>
- <p>WhatsApp: +7 777 666 06 91</p>
- <p>© 2026 AquaWorld. Все права защищены.</p>
+ <p>Хотите узнать о наличии или получить консультацию?</p>
+ <p>
+ WhatsApp:
+ <a href="https://wa.me/77776660691" target="_blank">
+  +7 777 666 06 91
+ </a>
+ </p>
+ <p>Будем рады ответить на ваши вопросы!</p>
+</section>
+<footer>
+ © 2026 AquaWorld. Все права защищены.
 </footer>
-
 <script>
 const fish = [
  {
   name:"Пиранья Наттерера",
-  image:"piranha.jpg",
-  description:"Экзотическая хищная рыба.",
+  image:"piranha.jpg.JPG",
+  description:"Экзотическая пресноводная рыба.",
   price:20000,
-  old:22000
+  old:22000,
+  badge:"ЭКЗОТИКА"
  },
  {
   name:"Неон",
-  image:"neon.jpg",
+  image:"neon.JPG",
   description:"Яркая небольшая стайная рыбка.",
   price:500,
-  old:2500
+  old:2500,
+  badge:"ПОПУЛЯРНОЕ"
  },
  {
   name:"Дискус",
-  image:"discus.jpg",
-  description:"Красивая тропическая рыба.",
+  image:"discus.JPG",
+  description:"Красивая тропическая аквариумная рыба.",
   price:20000,
-  old:23000
+  old:23000,
+  badge:"КОЛЛЕКЦИЯ"
  },
  {
   name:"Змееголов",
-  image:"snakehead.jpg",
-  description:"Необычная крупная хищная рыба.",
+  image:"snakehead.JPG",
+  description:"Необычная крупная пресноводная рыба.",
   price:30000,
-  old:33000
+  old:33000,
+  badge:"ЭКЗОТИКА"
  },
  {
   name:"Паку",
-  image:"pacu.jpg",
+  image:"pacu.JPG",
   description:"Крупная пресноводная рыба.",
   price:4000,
-  old:6000
+  old:6000,
+  badge:"В КАТАЛОГЕ"
  },
  {
   name:"Арована Silver",
-  image:"silver-arowana.jpg",
+  image:"silver-arowana.JPG",
   description:"Эффектная серебристая рыба.",
   price:20000,
-  old:23000
+  old:23000,
+  badge:"ПРЕМИУМ"
  },
  {
   name:"Гурами",
-  image:"gourami.jpg",
+  image:"gourami.JPG",
   description:"Популярная лабиринтовая рыбка.",
   price:699,
-  old:2699
+  old:2699,
+  badge:"ПОПУЛЯРНОЕ"
  },
  {
   name:"Астронотус",
-  image:"oscar.jpg",
+  image:"oscar.JPG",
   description:"Крупная территориальная рыба.",
   price:6999,
-  old:8999
+  old:8999,
+  badge:"КОЛЛЕКЦИЯ"
  },
  {
   name:"Петушок",
-  image:"betta.jpg",
+  image:"betta.JPG",
   description:"Рыба с красивыми плавниками.",
   price:5999,
-  old:7999
+  old:7999,
+  badge:"ПОПУЛЯРНОЕ"
  },
  {
-  name:"Тетрадон Фахака",
-  image:"fahaka-puffer.jpg",
-  description:"Необычная пресноводная рыба.",
-  price:7500,
-  old:9500
+  name:"Паку",
+  image:"pacu.jpg.JPG",
+  description:"Ещё один вариант рыбы Паку.",
+  price:4000,
+  old:6000,
+  badge:"В КАТАЛОГЕ"
  }
 ];
-
 const products=document.getElementById("products");
-
-const formatPrice=n=>n.toLocaleString("ru-RU")+" ₸";
-
-fish.forEach(fish=>{
+const formatPrice=n=>
+ n.toLocaleString("ru-RU")+" ₸";
+fish.forEach(f=>{
  const message=encodeURIComponent(
-  "Здравствуйте! Хочу узнать о рыбе "+fish.name+
-  ". Цена: "+formatPrice(fish.price)+
-  ". Подскажите наличие и условия содержания."
+  "Здравствуйте! Интересует рыба: "+f.name+
+  ". Цена: "+formatPrice(f.price)+
+  ". Подскажите, пожалуйста, наличие и условия содержания."
  );
-
  products.innerHTML+=`
  <article class="card">
-  <img src="assets/${fish.image}"
-       alt="${fish.name}"
-       loading="lazy">
+  <div class="image-wrap">
+   <img
+    src="assets/${f.image}"
+    alt="${f.name}"
+    loading="lazy"
+   >
+   <span class="badge">${f.badge}</span>
+  </div>
   <div class="info">
-   <h3>${fish.name}</h3>
-   <p>${fish.description}</p>
-
+   <h3>${f.name}</h3>
+   <p>${f.description}</p>
    <div class="price-row">
     <div class="current-price">
-     ${formatPrice(fish.price)}
+     ${formatPrice(f.price)}
     </div>
-    <div>
+    <div class="old-box">
      <div class="old-price">
-      ${formatPrice(fish.old)}
+      ${formatPrice(f.old)}
      </div>
-     <div class="discount-label">Старая цена</div>
+     <div class="discount">
+      Старая цена
+     </div>
     </div>
    </div>
-
-   <a class="order"
-      href="https://wa.me/77776660691?text=${message}"
-      target="_blank"
-      rel="noopener">
-      Узнать подробнее
+   <a
+    class="order"
+    href="https://wa.me/77776660691?text=${message}"
+    target="_blank"
+    rel="noopener"
+   >
+    Узнать подробнее
    </a>
   </div>
- </article>`;
+ </article>
+ `;
 });
-
-// Небольшие пузырьки
-const bubbles=document.getElementById("bubbles");
-
-for(let i=0;i<28;i++){
- const bubble=document.createElement("span");
- bubble.className="bubble";
- bubble.style.left=Math.random()*100+"%";
- bubble.style.animationDuration=(12+Math.random()*20)+"s";
- bubble.style.animationDelay=(-Math.random()*25)+"s";
-
- const size=3+Math.random()*5;
- bubble.style.width=size+"px";
- bubble.style.height=size+"px";
-
- bubbles.appendChild(bubble);
-}
 </script>
-
 </body>
 </html>
